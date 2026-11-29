@@ -1,0 +1,22 @@
+{
+  "name": "reja-project-folder",
+  "version": "1.0.0",
+  "description": "Bu Bizning Kursdagi Birinchi  Loyihamiz",
+  "license": "ISC",
+  "author": "Timur Rustamov",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "tasks": "nodemon fortasksfile.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}
