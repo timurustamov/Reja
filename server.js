@@ -26,6 +26,18 @@ console.log("Web serverni boshlash");
 const expressPackage = require("express");
 const app = expressPackage();
 const httpPackage = require("http");
+const fs = require("fs");
+
+
+let user;
+fs.readFile( "database/user-came-infos.json", "utf8", (err,data) =>{
+  if(err){
+    console.log("ERROR:", err);
+  }else{
+    user = JSON.parse(data)
+  }
+}  );
+
 
 
 // 1: Kirish Codelari
@@ -143,6 +155,9 @@ app.post("/create-item",  (req,res)=>{
 
 
 
+app.get("/author", (req,res) => {
+  res.render("author-profile.ejs", {user: user} );
+}  );
 
 
 

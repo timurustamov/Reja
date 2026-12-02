@@ -1,0 +1,23 @@
+{
+
+"name": "Timur Rustamov",
+"profession": "AI Engineer",
+"age": 20,
+"residence": "S.Korea",
+"freelance": "Available",
+"address": "Chuncheon",
+"languages":["Uzbek", "English","Korean","Russian"],
+"skills": ["Html","Css","JS","NodeJs","Python"],
+"extra_skills":["Math and Crt Thinking","Git and Github","Pandas and AI", "Computer Vision"],
+"work_place": "IT Company",
+"about_me":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et, volutpat feugiat placerat lobortis. Natoque rutrum semper sed suspendisse nunc lectus.",
+"my_services": "Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit.",
+"Web_Development":"blog, e-commerce",
+"UI_UX_Design": "Mobile app, website design ",
+"Sound_Design": " Voice Over, Beat Making",
+"Game_Design": " Character Design, Props & Objects",
+"Photography": "portrait, product photography",
+"Advertising": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae nulla diam in ac dictum a urna viverra morbi. "
+
+
+}
