@@ -40,7 +40,7 @@ const fs = require("fs");
 // MongoDb Chaqirish :
 
 
-const db = require("./server-rejaniki.js").db();
+const db = require("./server.js").db();
 
 
 
@@ -62,7 +62,7 @@ fs.readFile( "database/user-came-infos.json", "utf8", (err,data) =>{
 
 // 1: Kirish Codelari
 
-app.use(expressPackage.static("public-folder"));
+app.use(expressPackage.static("public"));
 app.use(expressPackage.json() ); // Json formatning o'zida Key ham Value ham qo'shtirnoq ichida bo'ladi, Keyin expressPackage.json shu Formatni JavaScript Object ga aylantirib beradi ya'ni Key ni ham qo'shtirnoqsiz va Valueni ham Qo'shtirnoqsiz bo'ladi, ko'rinishi esa Xuddi o'zimizi Object Ko'diga o'xshaydi.
 app.use(expressPackage.urlencoded({ extended: true }  )  );
 
@@ -84,7 +84,7 @@ Uni refresh qilish shart emas.   */
 
 // 3:  Views Codelari  (Frontend Qismini shu yerda ya'ni uchinchi Qismida yasaymiz Desak Bo'ladi)
 
-app.set("views", "views-folder" );
+app.set("views", "views" );
 app.set("view engine", "ejs" );
 
 
