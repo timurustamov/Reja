@@ -1,6 +1,52 @@
 
 /*
 
+TASK B: 
+
+Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda o'sha stringda 
+qatnashgan raqamlarni sonini bizga return qilsin.
+
+MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
+
+*/
+
+
+
+
+
+// Yechim :
+
+
+function countDigits (Jumla){
+  let natija = 0;
+
+  for(let i = 0; i < Jumla.length; i++){
+    if(Jumla[i] >= 0 && Jumla[i] <= 9){
+      natija++
+    }
+  }
+
+  return natija;
+
+
+}
+
+
+console.log(  countDigits("Timur28Rustamov173013")  );
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
 TASK A
 
 Harf sifatida kiritilgan birinchi parametr, 

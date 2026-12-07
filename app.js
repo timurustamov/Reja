@@ -25,8 +25,28 @@ console.log("Web serverni boshlash");
 
 const expressPackage = require("express");
 const app = expressPackage();
-const httpPackage = require("http");
 const fs = require("fs");
+
+
+
+
+
+
+
+
+
+
+
+// MongoDb Chaqirish :
+
+
+const db = require("./server-rejaniki.js").db();
+
+
+
+
+
+
 
 
 let user;
@@ -138,20 +158,93 @@ app.get( "/way", function(req, res ){
 
 
 
-// Shu "Res.render" bilan darsda qilgan Ko'dlarimizni
-//  Yozamiz :
+
+app.post("/create-item",  (req,res)=>{
+  console.log(" User entered info, and this info is sent to this: /create-item  link ");
+
+ // console.log(req.body);  // Inputga yozilgan Ma'lumotni Terminalda chiqarib beradi.
+  const new_reja = req.body.reja;
+  db.collection("plans").insertOne( { reja: new_reja }, (err,data) =>{
+    if(err){
+      console.log(err);
+      res.send("Something went wrong");
+    } else{
+      res.send("Sucessfully added");
+    }
+  } );
+
+
+} );
+
+
+/* Demak Tepada Ko'rdik "Post" bu yerda "Form" (Html) dan kelgan User Ma'lumotini 
+"Database" (MongoDB) ga saqlaypti, Demak "Post" shu Vazifa Uchun ekan Ya'ni User Kiritgan Ma'lumotni 
+"Post" shu "Database" ga (MongoDBga) saqlab berar ekan.   */
+
+
+
+
+
+
+
 
 
 app.get("/", function(req,res){
-  res.render("harid-ejs-qolipi");
-}   );
+  console.log(" User entered to / this link ");
+  db.collection("plans").find().toArray( (err,data)=>{
+    if(err){
+      console.log(err);
+      res.send("something went wrong")
+    }else{
+      res.render("reja", {items: data} );
 
+    }
 
-
-app.post("/create-item",  (req,res)=>{
-  console.log(req.body);  // Inputga yozilgan Ma'lumotni Terminalda chiqarib beradi.
-  res.json( {Maxsulot: "Saqlanildi"} );
+  } );
+  
 } );
+
+
+
+
+/*
+
+  Demak Endi Bu yerda "Get" nima qilyapti Deydigon bo'lsak 
+"Get" o'sha "Post" orqali "Database" ga saqlangan Ma'lumotni, 
+"Database" dan olib, ya'ni birinchi qidirib "db.collection("plans").find()" 
+shu ko'd orqali, Keyin Uni "Array" ga aylantiryapti, Keyin Arrayni o'zida Funksiya
+berib U Funksiyani ichida Ikkita Parameter bor, Uning Birinchisi "Err" ya'ni Xato - ya'ni "Get" (Express Framework) 
+Databasedan Ma'lumot olyatganda Xatolik bo'lsa O'sha Xatolikni shu "Err" chiqarib beradi. 
+Lekin agar, Xatolik Mavjud Bo'lmasa Unda " res.render("reja", {items: data} ); " shuni ishga Tushiradi
+Bu yerda Ko'rgan Bo'lsak Nima deyilyapti Bu yerda "Reja" Ejs ni ishga tushir va Uning ichida keladigan O'sha Databasedan
+Olingan Ma'lumotni ham birgalikda shu "Reja" Ejs ga qo'shib ishga  Tushir Deyapti. Endi shunda "{items: data}" bu o'sha 
+Databasedan (MongoDB) dan keladigan Ma'lumotlar Xisoblanadi endi Ular "Array" ko'rinishida Keladi
+Endi Biz aynan shu Ma'lumotlarni "Reja" Ejs da shunday bir ajoyib zor ishlar qildik Ular Bilan, 
+Ya'ni Biz Bir "ul" html ko'd tuzib oldik Ya'ni bu "User" kiritadigan O'zini Maqsadlarini Chiroyli bir Blok Ichiga Olvlish uchun qilingan edi
+Endi Bizda aytdik Database dan keladigan Ma'lumot "Array" bo'lib keladi dedik
+Endi "Array" bilamiz shunday Bir zo'r Method Bor U "Map" xisoblanadi, Endin shu Map shunday Xususiyatga Egaki U bizga Aynan shu 
+Arraydagi Har bir Valueni O'zgartirish Imkoniyatini Beradi bizga, shunda qilingan O'zgartirish Hamma Valuelarga Ta'sir qiladi, ya'nin Ular ham O'zgaradi
+Biz shunda aynan shu User Kiritadigan Rejani, Maqsadni (ya'ni Bu yerda Hozir shu Har bir Reja "Item" ga Teng endi shu Item da "Id" raqam ham bor, endi agar Biz "Item.reja" deydigon bo'lsak shunda asl rejaga ya'ni faqat Rejani, Maqsadni yozilgan so'zni Ola olamiz shunday Yozish orqali)
+Aynan shu "Map" orqali o'zgartirishga Urintirdik Ya'ni Map har Bir Kiritilgan Rejani Va Maqsadni "Li" ya'ni List Ko'rinishiga O'zgartirib beradi.
+
+Endi shunda Bu ishlar Bitib biz shu "/" linkimizga ya'ni "Localhost:3000/" ga Kirganimzda, shunda 
+Express Framework Bizga  
+Bizga shu Databasega shu "Post" orqali saqlangan Har Bir "Rejani" shu chiroyli qilib "Ul" blokka va "Map" esa Har Bir Rejani "Li" ga qilib O'zgartirib bergan bo'ladi
+Uni esa "Express" Framework  bizga "Get" orqali chiqarib qo'ygan bo'ladi.
+
+  */
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -160,20 +253,13 @@ app.get("/author", (req,res) => {
 }  );
 
 
+module.exports = app;
 
 
 
 
 
 
-
-
-
-const server = httpPackage.createServer(app);
-let Port = 3000;
-server.listen( Port, function() {
-  console.log( `The server is running sucessfully on port: ${Port} `);
-}  );
 
 
 // Bu tepadegi ko'dlarni  "Gemini"  bergan Javoblar Asosida ko'ramiz 
