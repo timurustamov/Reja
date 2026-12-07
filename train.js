@@ -57,7 +57,7 @@ Masalan: countLetter("e", "engineer")
 'engineer' so'zi tarkibida 'e' harfi 3 marotaba takrorlanganligi uchun
 3 sonini qaytaradi
 
-*/
+
 
 
 
@@ -87,7 +87,7 @@ function countLetter(letter, word) {
 console.log(countLetter("e", "engineer")); 
 
 
-
+*/
 
 
 
