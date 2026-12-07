@@ -248,6 +248,8 @@ Uni esa "Express" Framework  bizga "Get" orqali chiqarib qo'ygan bo'ladi.
 
 
 
+
+
 app.get("/author", (req,res) => {
   res.render("author-profile.ejs", {user: user} );
 }  );
