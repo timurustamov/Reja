@@ -1,19 +1,3 @@
-// const name = "Timur";
-// console.log(name);
-
-
-
-
-/* 
-Yangi bir Loyihani boshlaymiz Uning nomi "Reja" loyihasi bo'ladi. Biz shunday qilamizki 
-Bu Loyihani hammayo'gi ya'ni xatto Frontend qismidan tortib o'zining Backend qismigacha "Backendda"
-qilamiz. Ya'ni Frontend ham, Backend ham => Backending o'zida yasaladi Va tayyor holatga Keltiriladi,
-Bundan Kelip chiqyatgan narsa shuki Biror bir Foyadalanuvchi Bizning Loyihamizni Browserdan qidirganda Unga
-Tayyor holatdagi Website kelib chiqadi, ya'ni Hamma dizayni mavjud, Va ma'lumotlar ishlaydi.
-
-*/
-
-
 
 console.log("Web serverni boshlash");
 
@@ -41,7 +25,7 @@ const fs = require("fs");
 
 
 const db = require("./server.js").db();
-
+const mongodb = require("mongodb");
 
 
 
@@ -65,17 +49,6 @@ fs.readFile( "database/user-came-infos.json", "utf8", (err,data) =>{
 app.use(expressPackage.static("public"));
 app.use(expressPackage.json() ); // Json formatning o'zida Key ham Value ham qo'shtirnoq ichida bo'ladi, Keyin expressPackage.json shu Formatni JavaScript Object ga aylantirib beradi ya'ni Key ni ham qo'shtirnoqsiz va Valueni ham Qo'shtirnoqsiz bo'ladi, ko'rinishi esa Xuddi o'zimizi Object Ko'diga o'xshaydi.
 app.use(expressPackage.urlencoded({ extended: true }  )  );
-
-/*  Url encoded Bu Html form orqali Yuborilgan So'zlar Xisoblandi, U ko'proq Classic 
-Eskiroq Websitelarda Ma'lumot yozib uni serverga jo'natganimizda Uni saqlanganini Bilish uchun Refresh qilamiz. 
-expressPackage.json Holatida esa Bu Zamonaviy Websitelarda Ilovalarda Ishlatiladigan Holat Xisoblanadi Ya'ni Ma'lumot yozamiz O'sha Ma'lumot O'zi serverga Jo'natiladi Va avtomatik Server buni saqlaydi 
-Uni refresh qilish shart emas.   */
-
-
-
-// 2: Session Codelari
-
-
 
 
 
@@ -156,30 +129,43 @@ app.get( "/way", function(req, res ){
 
 
 
+/* Demak Tepada Ko'rdik "Post" bu yerda "Form" (Html) dan kelgan User Ma'lumotini 
+"Database" (MongoDB) ga saqlaypti, Demak "Post" shu Vazifa Uchun ekan Ya'ni User Kiritgan Ma'lumotni 
+"Post" shu "Database" ga (MongoDBga) saqlab berar ekan.   */
+
 
 
 
 app.post("/create-item",  (req,res)=>{
   console.log(" User entered info, and this info is sent to this: /create-item  link ");
 
- // console.log(req.body);  // Inputga yozilgan Ma'lumotni Terminalda chiqarib beradi.
+  console.log(req);  // Inputga yozilgan Ma'lumotni Terminalda chiqarib beradi.
   const new_reja = req.body.reja;
   db.collection("plans").insertOne( { reja: new_reja }, (err,data) =>{
-    if(err){
-      console.log(err);
-      res.send("Something went wrong");
-    } else{
-      res.send("Sucessfully added");
-    }
+    console.log(data.ops);
+    res.json(data.ops[0]);
   } );
+
 
 
 } );
 
 
-/* Demak Tepada Ko'rdik "Post" bu yerda "Form" (Html) dan kelgan User Ma'lumotini 
-"Database" (MongoDB) ga saqlaypti, Demak "Post" shu Vazifa Uchun ekan Ya'ni User Kiritgan Ma'lumotni 
-"Post" shu "Database" ga (MongoDBga) saqlab berar ekan.   */
+
+
+
+
+app.post("/delete-item", (req,res)=>{
+  const id = req.body.id;
+  //console.log(id);
+  db.collection("plans").deleteOne({_id: new mongodb.ObjectId(id) }, function(err,data){
+    res.json({state: "success"});
+  }  );
+
+   
+});
+
+
 
 
 
