@@ -137,7 +137,7 @@ app.get( "/way", function(req, res ){
 
 
 app.post("/create-item",  (req,res)=>{
-  console.log(" User entered info, and this info is sent to this: /create-item  link ");
+  console.log(" AXIOS Post sent us The words that user entered, then We insert it to Database and Sent this data again to AXIOS Post  ");
 
   console.log(req);  // Inputga yozilgan Ma'lumotni Terminalda chiqarib beradi.
   const new_reja = req.body.reja;
@@ -155,15 +155,47 @@ app.post("/create-item",  (req,res)=>{
 
 
 
+
+
 app.post("/delete-item", (req,res)=>{
   const id = req.body.id;
   //console.log(id);
   db.collection("plans").deleteOne({_id: new mongodb.ObjectId(id) }, function(err,data){
     res.json({state: "success"});
-  }  );
+  });
 
    
 });
+
+
+
+
+
+
+app.post("/edit-item", (req,res)=>{
+  const data = req.body;
+  db.collection("plans").findOneAndUpdate( {_id: new mongodb.ObjectId(data.id)}, {$set:{reja: data.new_input   } }, function(err,data)  {
+    res.json({ state: "success" });
+
+  });
+
+
+});
+
+
+
+
+
+
+
+
+app.post("/delete-all", (req,res)=>{
+  if(req.body.delete_all){
+    db.collection("plans").deleteMany(function(){
+      res.json({state: "All plans deleted"} )
+    }    )
+  }
+}  )
 
 
 
@@ -186,9 +218,9 @@ app.get("/", function(req,res){
 
     }
 
-  } );
+  })
   
-} );
+});
 
 
 
