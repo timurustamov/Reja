@@ -154,9 +154,6 @@ app.post("/create-item",  (req,res)=>{
 
 
 
-
-
-
 app.post("/delete-item", (req,res)=>{
   const id = req.body.id;
   //console.log(id);
@@ -185,10 +182,6 @@ app.post("/edit-item", (req,res)=>{
 
 
 
-
-
-
-
 app.post("/delete-all", (req,res)=>{
   if(req.body.delete_all){
     db.collection("plans").deleteMany(function(){
@@ -196,12 +189,6 @@ app.post("/delete-all", (req,res)=>{
     }    )
   }
 }  )
-
-
-
-
-
-
 
 
 

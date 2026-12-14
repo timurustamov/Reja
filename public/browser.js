@@ -1,6 +1,5 @@
 
 
-
 console.log("Frontend JS ishga tushdi");
 
 function itemTemplate(item){
@@ -30,6 +29,10 @@ document.getElementById("create-form").addEventListener("submit", function (e){
 
 
 
+
+
+
+
 document.addEventListener("click", function(e){
   console.log(e.target);
   
@@ -48,6 +51,7 @@ document.addEventListener("click", function(e){
 
 
 
+
   if(e.target.classList.contains("edit-me")){
     let userInput = prompt("O'zgartirish kiriting", e.target.parentElement.parentElement.querySelector(".item-text").innerHTML);
     if(userInput){
@@ -58,9 +62,6 @@ document.addEventListener("click", function(e){
       });
     }
   }
-
-
-
 
 });
 

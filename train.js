@@ -1,4 +1,32 @@
 
+/* TASK E: 
+
+Shunday function tuzing, u bitta string argumentni qabul 
+qilib osha stringni teskari qilib return qilsin.
+MASALAN: getReverse("hello") return qilsin "olleh"
+
+*/
+
+ 
+// Yechim:
+/*
+function getReverse(Jumla){
+  const soz =  Jumla.replaceAll(" ", "").toLowerCase().split("").reverse().join("")
+  return soz
+}
+
+
+console.log( getReverse( "  H E L L O  " ) );
+
+*/
+
+
+
+
+
+
+
+
 
 /* TASK D : 
 
@@ -13,22 +41,37 @@ MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
 
 
 
+
+
 // Yechim: 
 
+/*
+function checkContent(word1, word2){
+  const soz1 = word1.replaceAll(" ", "").toUpperCase().split("").sort().join("");
+  const soz2 = word2.replaceAll(" ", "").toUpperCase().split("").sort().join("");
 
-function checkContent(word1,word2){
-  for(let i = 0; i < word1.length; i++){
+  return soz1 === soz2;  // Bu usul ham ishlaydi
 
-    if( word1.includes(word1[i]) === word2.includes(word2[i]) && word1.length == word2.length ){
-      return true;
-    } else{
-      return false;
-    }
+  
+ 
+ if(soz1 === soz2){
+    return true;
+  } else{
+    return false;
   }
+ 
+ 
 }
 
+*/
 
-console.log(  checkContent( "mitgroup", "gmtiprou" )  );
+
+
+/*
+console.log(  checkContent( "KITLAR", "KITARL   " )  );
+*/
+
+
 
 
 

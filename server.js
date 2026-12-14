@@ -1,17 +1,8 @@
-
-
 const httpPackage = require("http");
 const mongodb = require("mongodb");
 
-
-
-
 let db;
 const connectionString = "mongodb+srv://timrustamovfortasks_db_user:PasswordForDataBaseTimur28@cluster0.pt8lvco.mongodb.net/Reja?retryWrites=true&w=majority"
-
-
-
-
 
 mongodb.connect(connectionString,{
   useNewUrlParser: true,
