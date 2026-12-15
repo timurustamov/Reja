@@ -3,13 +3,13 @@
 console.log("Frontend JS ishga tushdi");
 
 function itemTemplate(item){
-  return `<li class="list-group-item list-group-item-info d-flex align-items-center justify-content-between">
+  return `  <li style="background-color: black; color: rgb(6, 202, 202);" class="list-group-item list-group-item-info d-flex align-items-center justify-content-between">
        <span class="item-text">  ${item.reja}    </span>
        <div>
-        <button data-id="${item._id}" class="edit-me btn-secondary btn-sm mr-1">O'zgartirish</button>
-        <button data-id="${item._id}"  class="delete-me btn btn-danger btn-sm">O'chirish</button>
+        <button data-id="${item._id}" style="background-color: rgb(18, 180, 180); border-radius: 6px; color: rgb(9, 11, 5);" class="edit-me btn-secondary btn-sm mr-1" >O'zgartirish</button>
+        <button data-id="${item._id}" class="delete-me btn btn-danger btn-sm">O'chirish</button>
        </div>
-      </li>`;
+      </li>  `;
 }
 
 let createField = document.getElementById("create-field");
